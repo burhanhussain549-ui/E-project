@@ -1,0 +1,926 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liberty Electronics | Premium Tech Store</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+:root { --primary-color:#007bff; --dark-color:#1a1a1a; --light-bg:#f8f9fa; }
+
+body { font-family:'Inter',sans-serif; scroll-behavior:smooth; background:var(--light-bg);} 
+
+.navbar{ box-shadow:0 2px 10px rgba(0,0,0,.1);} 
+
+.nav-link{ cursor:pointer; font-weight:500; }
+
+.hero-section{
+position:relative;
+height:80vh;
+background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),
+url('https://images.unsplash.com/photo-1498049794561-7780e7231661');
+background-size:cover;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#fff;
+text-align:center;
+}
+
+.page-section{ display:none; padding:80px 0; min-height:80vh;} 
+.active-section{ display:block; }
+
+.product-card{
+border:none;
+border-radius:15px;
+transition:.3s;
+background:#fff;
+overflow:hidden;
+cursor:pointer;
+position:relative;
+}
+
+.product-card:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 30px rgba(0,0,0,.1);
+}
+
+.product-img{ height:200px; object-fit:cover; }
+
+.add-btn{
+font-size:11px;
+padding:3px 8px;
+margin-top:8px;
+}
+
+.brand-filter span{
+margin:0 12px;
+cursor:pointer;
+font-weight:600;
+}
+.brand-filter span:hover{
+color:#007bff;
+}
+
+.about-text{
+max-width:900px;
+margin:auto;
+line-height:1.8;
+}
+
+footer{
+background:linear-gradient(135deg,#0f172a,#111827);
+color:#fff;
+padding:60px 0;
+}
+footer .card{
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+transition:.3s;
+color:#fff;
+}
+footer .card:hover{
+transform:translateY(-8px);
+box-shadow:0 10px 25px rgba(0,0,0,.4);
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark custom-navbar sticky-top">
+  <div class="container">
+
+    <!-- Logo -->
+    <a class="navbar-brand fw-bold brand-logo" onclick="showPage('home')">
+      LIBERTY <span>ELECTRONICS</span>
+    </a>
+
+    <!-- Toggle (Mobile) -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu -->
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+          <a class="nav-link active" onclick="showPage('home')">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" onclick="showPage('products')">Products</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" onclick="showPage('compare')">Compare</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" onclick="showPage('about')">About</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" onclick="showPage('contact')">Contact</a>
+        </li>
+
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+<!-- CSS -->
+<style>
+/* Navbar Background (Glass Effect) */
+.custom-navbar {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  padding: 12px 0;
+  transition: 0.3s;
+}
+
+/* Brand */
+.brand-logo {
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+.brand-logo span {
+  color: #00c3ff;
+}
+
+/* Nav Links */
+.nav-link {
+  margin-left: 15px;
+  position: relative;
+  color: #ccc !important;
+  transition: 0.3s;
+}
+
+/* Hover Effect */
+.nav-link:hover {
+  color: #fff !important;
+}
+
+/* Underline Animation */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: 0;
+  background: #00c3ff;
+  transition: 0.3s;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Active Link */
+.nav-link.active {
+  color: #fff !important;
+}
+
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Mobile Fix */
+@media (max-width: 991px) {
+  .nav-link {
+    margin: 10px 0;
+  }
+}
+</style>
+
+<!-- HOME -->
+<section id="home" class="page-section active-section p-0">
+
+  <!-- HERO -->
+  <header class="hero-section" style="background-image: url('https://media.istockphoto.com/id/2245718807/photo/teenager-choosing-a-laptop-in-electronics-store-young-customer-testing-computers-tech.jpg?s=612x612&w=0&k=20&c=rJcMqJpz-BY5oopGIdC809ardao_p1l4355hTFz__4A=');">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content text-center">
+      <h1 class="hero-title">The Future of Tech is Here</h1>
+      <p class="hero-subtitle">Discover the latest gadgets, smartphones & smart devices</p>
+      
+      <button class="btn hero-btn mt-3" onclick="showPage('products')">
+        Explore Products
+      </button>
+    </div>
+  </header>
+
+  <!-- FEATURED -->
+  <div class="container py-5">
+    <div class="text-center mb-5">
+      <h3 class="featured-title">Featured Products</h3>
+      <p class="featured-subtitle">Top trending gadgets you’ll love</p>
+    </div>
+
+    <div class="row g-4" id="home-products"></div>
+  </div>
+
+</section>
+
+<!-- CSS -->
+<style>
+.hero-section {
+  height: 90vh;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Overlay */
+.hero-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.65);
+}
+
+/* Content */
+.hero-content {
+  position: relative;
+  color: #fff;
+  z-index: 2;
+  max-width: 700px;
+}
+
+.hero-title {
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.hero-subtitle {
+  font-size: 16px;
+  color: #ddd;
+  margin-top: 10px;
+}
+
+.hero-btn {
+  background: linear-gradient(45deg, #00c3ff, #007bff);
+  border: none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  color: #fff;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.hero-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 20px rgba(0,195,255,0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 30px;
+  }
+
+  .hero-section {
+    height: 70vh;
+  }
+}
+</style>
+
+<!-- PRODUCTS -->
+<section id="products" class="page-section products-section">
+  <div class="container">
+
+    <!-- Title -->
+    <div class="text-center mb-5">
+      <h2 class="products-title">Our Catalog</h2>
+      <p class="products-subtitle">Explore premium gadgets from top brands</p>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="text-center filter-wrapper mb-5">
+      <button class="filter-btn active" onclick="filterProducts('All')">All</button>
+      <button class="filter-btn" onclick="filterProducts('Samsung')">Samsung</button>
+      <button class="filter-btn" onclick="filterProducts('Apple')">Apple</button>
+      <button class="filter-btn" onclick="filterProducts('Sony')">Sony</button>
+      <button class="filter-btn" onclick="filterProducts('LG')">LG</button>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="row g-4" id="product-list"></div>
+
+  </div>
+</section>
+
+<!-- CSS -->
+<style>
+.products-section {
+  background: linear-gradient(135deg, #f8f9fa, #eef3f8);
+  padding: 70px 0;
+}
+
+/* Title */
+.products-title {
+  font-weight: 700;
+  font-size: 32px;
+  color: #111;
+}
+
+.products-subtitle {
+  color: #666;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+/* Filter Wrapper */
+.filter-wrapper {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Buttons */
+.filter-btn {
+  border: none;
+  padding: 10px 22px;
+  border-radius: 30px;
+  background: #fff;
+  color: #333;
+  font-weight: 500;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+/* Hover + Active */
+.filter-btn:hover,
+.filter-btn.active {
+  background: linear-gradient(45deg, #00c3ff, #007bff);
+  color: #fff;
+  box-shadow: 0 5px 15px rgba(0,195,255,0.4);
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .products-title {
+    font-size: 24px;
+  }
+}
+</style>
+
+    <!-- Products -->
+    <div class="row g-4" id="product-list"></div>
+
+  </div>
+</section>
+
+<!-- CSS -->
+<style>
+.products-section {
+  background: #f8f9fa;
+  padding: 60px 0;
+}
+
+.products-title {
+  font-weight: bold;
+  color: #111;
+}
+
+/* Filter Buttons */
+.filter-btn {
+  border: none;
+  padding: 10px 20px;
+  margin: 5px;
+  border-radius: 25px;
+  background: #eaeaea;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: linear-gradient(45deg, #00c3ff, #007bff);
+  color: #fff;
+}
+
+/* Product Card */
+.product-card {
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+  transition: 0.3s;
+  position: relative;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+}
+
+/* Image */
+.product-img {
+  height: 220px;
+  overflow: hidden;
+}
+
+.product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.3s;
+}
+
+.product-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Content */
+.product-body {
+  padding: 15px;
+}
+
+.product-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.product-desc {
+  font-size: 13px;
+  color: #666;
+}
+
+/* Price */
+.product-price {
+  font-weight: bold;
+  color: #007bff;
+  margin-top: 10px;
+}
+
+/* Button */
+.product-btn {
+  margin-top: 10px;
+  width: 100%;
+  border-radius: 10px;
+  background: linear-gradient(45deg, #00c3ff, #007bff);
+  border: none;
+  color: #fff;
+  padding: 8px;
+  transition: 0.3s;
+}
+
+.product-btn:hover {
+  opacity: 0.9;
+}
+
+/* Badge */
+.product-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #ff4757;
+  color: #fff;
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+</style>
+<!-- COMPARE -->
+<section id="compare" class="page-section compare-section">
+  <div class="container">
+
+    <h2 class="text-center mb-5 compare-title">Compare Products</h2>
+
+    <!-- Selection Box -->
+    <div class="compare-box mx-auto">
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label>Select Product 1</label>
+          <select id="p1" class="form-control compare-select"></select>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label>Select Product 2</label>
+          <select id="p2" class="form-control compare-select"></select>
+        </div>
+      </div>
+
+      <div class="text-center mt-3">
+        <button class="btn compare-btn" onclick="compareProducts()">Compare Now</button>
+      </div>
+
+    </div>
+
+    <!-- Result -->
+    <div class="row mt-5" id="compare-result"></div>
+
+  </div>
+</section>
+
+<!-- CSS -->
+<style>
+.compare-section {
+  background: #f4f6f9;
+  padding: 60px 0;
+}
+
+.compare-title {
+  font-weight: bold;
+  color: #111;
+}
+
+/* Main Box */
+.compare-box {
+  max-width: 700px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+}
+
+/* Select */
+.compare-select {
+  border-radius: 10px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  transition: 0.3s;
+}
+
+.compare-select:focus {
+  border-color: #00c3ff;
+  box-shadow: 0 0 8px rgba(0,195,255,0.3);
+}
+
+/* Button */
+.compare-btn {
+  background: linear-gradient(45deg, #00c3ff, #007bff);
+  border: none;
+  padding: 12px 30px;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.compare-btn:hover {
+  background: linear-gradient(45deg, #007bff, #00c3ff);
+  transform: translateY(-2px);
+}
+
+/* Result Cards (JS se generate honge) */
+#compare-result .card {
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+#compare-result .card:hover {
+  transform: translateY(-5px);
+}
+</style>
+
+<!-- ABOUT -->
+<section id="about" class="page-section">
+  <div class="container">
+    
+    <div class="row align-items-center">
+      
+      <!-- Image Div -->
+      <div class="col-md-6 text-center mb-4">
+        <div class="about-img-box">
+          <img src="data:image/jpeg;base64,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" alt="About Liberty Electronics" class="img-fluid">
+        </div>
+      </div>
+
+      <!-- Text Div -->
+      <div class="col-md-6 text-md-start text-center">
+        <h2>About Liberty Electronics</h2>
+
+        <p class="about-text mt-4 text-muted">
+          Liberty Electronics is a premium technology brand dedicated to delivering modern and reliable electronic gadgets. We provide high-quality smartphones, smart TVs, audio devices, and the latest tech products that combine performance with innovation. Our priority is always trust, quality, and customer satisfaction. We deal only in original and world-class brands such as Samsung, Apple, Sony, and LG. Our mission is to make advanced technology accessible, simple, and affordable for everyone. We focus on transparency and reliability in every service we offer. Liberty Electronics is committed to providing the best shopping experience and long-term value to every customer.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- CSS -->
+<style>
+.about-img-box {
+  width: 100%;
+  max-width: 400px;
+  height: 300px;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.about-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+</style>
+
+<!-- CONTACT -->
+<section id="contact" class="page-section contact-section">
+  <div class="container">
+    
+    <h2 class="text-center mb-5 contact-title">Contact Us</h2>
+
+    <div class="contact-box mx-auto">
+      <form onsubmit="return validateForm()">
+
+        <div class="form-group mb-3">
+          <input id="name" type="text" class="form-control" placeholder="👤 Full Name">
+        </div>
+
+        <div class="form-group mb-3">
+          <input id="email" type="email" class="form-control" placeholder="📧 Email Address">
+        </div>
+
+        <div class="form-group mb-3">
+          <input id="phone" type="text" class="form-control" placeholder="📞 Contact Number">
+        </div>
+
+        <div class="form-group mb-3">
+          <textarea id="message" rows="4" class="form-control" placeholder="💬 Your Message"></textarea>
+        </div>
+
+        <button class="btn submit-btn w-100">Send Message</button>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- CSS -->
+<style>
+.contact-section {
+  background: #f8f9fa;
+  padding: 60px 0;
+}
+
+.contact-title {
+  font-weight: bold;
+  color: #111;
+}
+
+.contact-box {
+  max-width: 500px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+}
+
+/* Inputs */
+.form-control {
+  border-radius: 10px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  transition: 0.3s;
+}
+
+.form-control:focus {
+  border-color: #00c3ff;
+  box-shadow: 0 0 8px rgba(0,195,255,0.3);
+}
+
+/* Button */
+.submit-btn {
+  background: linear-gradient(45deg, #00c3ff, #007bff);
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.submit-btn:hover {
+  background: linear-gradient(45deg, #007bff, #00c3ff);
+  transform: translateY(-2px);
+}
+</style>
+<!-- FOOTER -->
+<footer class="footer-section">
+  <div class="container">
+    <div class="row text-center text-md-start">
+
+      <!-- Brand -->
+      <div class="col-md-4 mb-4">
+        <h4 class="footer-title">Liberty Electronics</h4>
+        <p class="footer-text">
+          Premium tech brand delivering original gadgets with trust & quality.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-4 mb-4">
+        <h5 class="footer-heading">Quick Links</h5>
+        <ul class="footer-links list-unstyled">
+          <li onclick="showPage('home')">Home</li>
+          <li onclick="showPage('products')">Products</li>
+          <li onclick="showPage('about')">About</li>
+          <li onclick="showPage('contact')">Contact</li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-4 mb-4">
+        <h5 class="footer-heading">Contact</h5>
+        <p class="footer-text">📧 liberty@electronics.com</p>
+        <p class="footer-text">📞 +92 300 0000000</p>
+      </div>
+
+    </div>
+
+    <hr class="footer-line">
+
+    <div class="text-center">
+      <p class="copyright">
+        © 2026 Liberty Electronics | All Rights Reserved
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- CSS -->
+<style>
+.footer-section {
+  background: #0d0d0d;
+  color: #fff;
+  padding: 50px 0 20px;
+}
+
+.footer-title {
+  font-weight: bold;
+  font-size: 22px;
+  color: #00c3ff;
+}
+
+.footer-heading {
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.footer-text {
+  color: #ccc;
+  font-size: 14px;
+}
+
+.footer-links li {
+  margin-bottom: 10px;
+  cursor: pointer;
+  color: #ccc;
+  transition: 0.3s;
+}
+
+.footer-links li:hover {
+  color: #00c3ff;
+  padding-left: 5px;
+}
+
+.footer-line {
+  border-color: #333;
+  margin: 20px 0;
+}
+
+.copyright {
+  font-size: 13px;
+  color: #aaa;
+}
+</style>
+
+<script>
+
+let cartCount = 0;
+
+const products=[
+{ id:0, name:'Galaxy S23', brand:'Samsung', price:'$1000', specs:'200MP Camera', img:'https://images.unsplash.com/photo-1678911820864-e2c567c655d7' },
+{ id:1, name:'iPhone 15', brand:'Apple', price:'$1200', specs:'A17 Chip', img:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9' },
+{ id:2, name:'PS5', brand:'Sony', price:'$500', specs:'4K Gaming', img:'https://images.unsplash.com/photo-1606813907291-d86efa9b94db' },
+{ id:3, name:'LG OLED', brand:'LG', price:'$1400', specs:'Smart TV', img:'https://images.unsplash.com/photo-1593784991095-a205069470b6' },
+{ id:4, name:'Galaxy Tab', brand:'Samsung', price:'$800', specs:'AMOLED', img:'https://images.unsplash.com/photo-1587829741301-dc798b83add3' },
+{ id:5, name:'iPad Pro', brand:'Apple', price:'$900', specs:'M2 Chip', img:'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0' },
+{ id:6, name:'Sony Headphones', brand:'Sony', price:'$300', specs:'Noise Cancelling', img:'data:image/jpeg;base64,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' },
+{ id:7, name:'LG Smart Watch', brand:'LG', price:'$250', specs:'Fitness Tracking', img:'https://images.unsplash.com/photo-1523275335684-37898b6baf30' }
+
+];
+
+function addToCart(){
+cartCount++;
+alert("🎉 Congratulations " + cartCount + " item selected");
+}
+
+function createCard(p){
+return `
+<div class="col-md-4 mb-4">
+<div class="card product-card">
+<img src="${p.img}" class="product-img">
+<div class="card-body">
+<h5>${p.name}</h5>
+<p>${p.specs}</p>
+<button class="btn btn-primary add-btn" onclick="addToCart()">Add to Cart</button>
+</div>
+</div>
+</div>`;
+}
+
+function loadProducts(data=products){
+document.getElementById('product-list').innerHTML=data.map(createCard).join('');
+}
+
+function filterProducts(brand){
+brand==="All" ? loadProducts() : loadProducts(products.filter(p=>p.brand===brand));
+}
+
+function loadHomeProducts(){
+document.getElementById('home-products').innerHTML =
+products.slice(0,4).map(createCard).join('');
+}
+
+function loadCompareOptions(){
+let opt = products.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+document.getElementById('p1').innerHTML = opt;
+document.getElementById('p2').innerHTML = opt;
+}
+
+/*  FIXED COMPARE */
+function compareProducts(){
+
+let id1 = document.getElementById('p1').value;
+let id2 = document.getElementById('p2').value;
+
+if(id1 === id2){
+alert("❌ Please select two different products to compare");
+return;
+}
+
+let p1 = products.find(p=>p.id==id1);
+let p2 = products.find(p=>p.id==id2);
+
+document.getElementById('compare-result').innerHTML = `
+<div class="col-md-6">
+<div class="card p-3">
+<img src="${p1.img}" style="height:220px;width:100%;object-fit:cover;border-radius:10px;">
+<h4>${p1.name}</h4>
+<p>${p1.specs}</p>
+<p>${p1.price}</p>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="card p-3">
+<img src="${p2.img}" style="height:220px;width:100%;object-fit:cover;border-radius:10px;">
+<h4>${p2.name}</h4>
+<p>${p2.specs}</p>
+<p>${p2.price}</p>
+</div>
+</div>`;
+}
+
+function validateForm(){
+let phone=document.getElementById("phone").value;
+if(!/^[0-9]+$/.test(phone)){
+alert("Phone must be numbers only");
+return false;
+}
+alert("Form submitted successfully");
+return false;
+}
+
+function showPage(id){
+document.querySelectorAll('.page-section').forEach(s=>s.classList.remove('active-section'));
+document.getElementById(id).classList.add('active-section');
+}
+
+window.onload=()=>{
+loadProducts();
+loadHomeProducts();
+loadCompareOptions();
+};
+
+</script>
+
+</body>
+</html>
